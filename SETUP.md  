@@ -1,0 +1,187 @@
+# 🚀 Quick Setup Guide
+
+Follow these steps to get your Shopify Insights application running locally.
+
+## 📋 Prerequisites
+
+- Node.js 18+ installed
+- PostgreSQL 13+ running
+- Git installed
+- A Shopify store (free trial is fine)
+
+## 🏃‍♂️ Quick Start (5 minutes)
+
+### Step 1: Clone and Install
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd shopify-insights
+
+# Install backend dependencies
+npm install
+
+# Install frontend dependencies
+cd frontend
+npm install
+cd ..
+```
+
+### Step 2: Database Setup
+```bash
+# Start PostgreSQL (if not running)
+# On macOS: brew services start postgresql
+# On Ubuntu: sudo service postgresql start
+
+# Create database
+createdb shopify_insights
+
+# Setup environment variables
+cp .env.example .env
+```
+
+### Step 3: Configure Environment
+Edit `.env` file:
+```env
+DATABASE_URL="postgresql://your_username:your_password@localhost:5432/shopify_insights?schema=public"
+JWT_SECRET="your-super-secure-random-string-here"
+PORT=3001
+NODE_ENV=development
+```
+
+### Step 4: Run Database Migrations
+```bash
+npx prisma migrate dev
+npx prisma generate
+```
+
+### Step 5: Start the Application
+```bash
+# Terminal 1: Start backend
+npm run dev
+
+# Terminal 2: Start frontend (new terminal)
+cd frontend
+npm start
+```
+
+### Step 6: Create Your Shopify App
+
+1. **Go to your Shopify Admin Panel**
+   - Navigate to Apps → App and sales channel settings
+   - Click "Develop apps for your store"
+   - Click "Create an app"
+
+2. **Configure API Access**
+   - App name: "My Analytics App"
+   - Click "Configure Admin API scopes"
+   - Select these scopes:
+     - `read_customers`
+     - `read_orders` 
+     - `read_products`
+   - Save
+
+3. **Install and Get Token**
+   - Click "Install app"
+   - Copy the "Admin API access token" (starts with `shpat_`)
+
+### Step 7: Register Your Store
+
+1. Open `http://localhost:3000`
+2. Click "Create Account"
+3. Fill in:
+   - **Email**: your@email.com
+   - **Password**: anything secure
+   - **Store Name**: My Test Store
+   - **Shopify Domain**: your-store-name (without .myshopify.com)
+   - **Access Token**: paste the token from step 6
+
+4. Click "Create Account"
+
+### Step 8: Sync Data
+
+1. After login, click "Sync Data" button
+2. Wait for sync to complete
+3. Refresh the page to see your data
+
+## 🎉 You're Done!
+
+You should now see:
+- Customer count and data
+- Order analytics
+- Product performance
+- Revenue charts
+
+## 🔧 Troubleshooting
+
+### Issue: Database connection error
+```bash
+# Check if PostgreSQL is running
+pg_isready
+
+# If not running, start it
+brew services start postgresql  # macOS
+sudo service postgresql start   # Linux
+```
+
+### Issue: Prisma client not generated
+```bash
+npx prisma generate
+```
+
+### Issue: Port already in use
+```bash
+# Kill process on port 3001
+lsof -ti:3001 | xargs kill -9
+
+# Or change PORT in .env file
+PORT=3002
+```
+
+### Issue: Shopify API errors
+- Double-check your access token
+- Ensure API scopes are correctly set
+- Make sure your store domain is correct (just the store name, not full URL)
+
+## 🐳 Docker Setup (Alternative)
+
+If you prefer Docker:
+
+```bash
+# Start all services
+docker-compose up -d
+
+# Run migrations
+docker-compose exec backend npx prisma migrate deploy
+
+# View logs
+docker-compose logs -f backend
+```
+
+## 📊 Test Data
+
+If you don't have orders/customers in your Shopify store, you can:
+
+1. **Use Shopify's Test Data**:
+   - Go to Settings → Checkout → Order processing
+   - Enable "Test orders"
+   - Create test orders from your storefront
+
+2. **Import Sample Data**:
+   - Use Shopify's sample data generator
+   - Add some products and create test customers
+
+## 🚀 Next Steps
+
+1. **Explore the Dashboard**: Check out all the different analytics
+2. **Test Real-time Updates**: Make a test order and sync data
+3. **Customize**: Modify the dashboard to add your own metrics
+4. **Deploy**: Follow the deployment guide in README.md
+
+## 📞 Need Help?
+
+- Check the full documentation in README.md
+- Look at the API endpoints for debugging
+- Ensure your Shopify app permissions are correct
+- Verify database connection and migrations
+
+Happy coding! 🎉
